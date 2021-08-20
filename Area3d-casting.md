@@ -4,7 +4,7 @@ The most common usage of this interface would be casting rays to intersect the a
 
 Here is an example:
 
-```
+```java
 // Create a rectangular prism with random coordinates
 Area3d rectangularPrism = new Area3dRectangularPrism(
         Math.random(), Math.random(), Math.random(), // Min position
