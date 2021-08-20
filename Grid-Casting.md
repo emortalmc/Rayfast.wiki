@@ -7,7 +7,7 @@ To facilitate this, we provide the [GridCast](https://github.com/EmortalMC/Rayfa
 Lets go through some examples.
 
 Example 1: Basic 1 wide grid casting.
-```
+```java
 double posX = Math.random(), posY = Math.random(), posZ = Math.random();
 double dirX = Math.random(), dirY = Math.random(), dirZ = Math.random();
 
