@@ -26,3 +26,4 @@ This example above will create an Iterator over the blocks that lay on the line 
 
 Then, while the iterator has a next block (which will always happen without a maxLength), the next block is printed to the console.
 
+`GridCast#createExactGridIterator` may also be used if you wish to get the exact position that a grid unit was intersected.
