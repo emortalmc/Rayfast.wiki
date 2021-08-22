@@ -1,0 +1,41 @@
+Area3d is the interface used to provide efficient raycasting methods to arbitrary 3d shapes.
+
+The most common usage of this interface would be casting rays to intersect an area3d.
+
+Here is an example:
+
+```java
+// Create a rectangular prism with random coordinates
+Area3d rectangularPrism = new Area3dRectangularPrism(
+        Math.random(), Math.random(), Math.random(), // Min position
+        Math.random(), Math.random(), Math.random() // Max position
+);
+
+// Cast a ray though it, and check if it was intersected
+boolean intersects = rectangularPrism.lineIntersects(
+        Math.random(), Math.random(), Math.random(), // Line point
+        Math.random(), Math.random(), Math.random() // Line direction
+);
+
+System.out.println("Line Intersected: " + intersects);
+```
+
+These systems are particularly useful for entity bounding boxes in 3d games.
+
+Area3ds can change their properties at any time. Therefore they are useful to use in relation to persistent entities within 3d games that have variable area3d properties.
+
+An example of this can be found in our demo package [here](https://github.com/EmortalMC/Rayfast/blob/main/src/test/java/dev/emortal/rayfast/demo/Entity.java).
+Using [this](https://github.com/EmortalMC/Rayfast/blob/main/src/test/java/dev/emortal/rayfast/demo/Entity.java) example found in the demo package, you can register a conversion between `Entity` and `Area3d` like so:
+```java
+Area3d.CONVERTER.register(Entity.class, Entity::getBoundingBox);
+```
+
+Then you can convert between them efficiently like so:
+```java
+Area3d entityArea = Area3d.CONVERTER.from(null);
+
+// Now we can perform intersections
+double[] intersection = entityArea.lineIntersection(...);
+```
+
+This works because the bounding box class returned by `Entity#getBoundingBox` is an instance of `Area3d`, and can therefore be given to `Area3d.CONVERTER#register`.
