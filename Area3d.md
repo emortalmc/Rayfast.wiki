@@ -12,12 +12,12 @@ Area3d rectangularPrism = new Area3dRectangularPrism(
 );
 
 // Cast a ray though it, and check if it was intersected
-boolean intersects = rectangularPrism.lineIntersects(
+double[] intersection = rectangularPrism.lineIntersection(
         Math.random(), Math.random(), Math.random(), // Line point
         Math.random(), Math.random(), Math.random() // Line direction
 );
 
-System.out.println("Line Intersected: " + intersects);
+System.out.println("Line Intersected: " + (intersection != null));
 ```
 
 These systems are particularly useful for entity bounding boxes in 3d games.
