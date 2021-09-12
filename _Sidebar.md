@@ -1,1 +1,1 @@
-what is this
+Rayfast is a geometry library designed for use in java game servers. It features efficient ray and block casting.
