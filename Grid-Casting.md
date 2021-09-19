@@ -11,14 +11,14 @@ Example 1: Basic 1 wide grid casting.
 double posX = Math.random(), posY = Math.random(), posZ = Math.random();
 double dirX = Math.random(), dirY = Math.random(), dirZ = Math.random();
 
-Iterator<double[]> iterator = GridCast.createGridIterator(
+Iterator<Vector3d> iterator = GridCast.createGridIterator(
     posX, posY, posZ,
     dirX, dirY, dirZ
 );
 
 while (iterator.hasNext()) {
-    double[] gridUnit = iterator.next();
-    System.out.println(gridUnit[0] + ":" + gridUnit[1] + ":" + gridUnit[2]);
+    Vector3d gridUnit = iterator.next();
+    System.out.println(gridUnit.x() + ":" + gridUnit.y() + ":" + gridUnit.z());
 }
 ```
 
