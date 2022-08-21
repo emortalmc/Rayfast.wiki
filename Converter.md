@@ -2,11 +2,11 @@ The [Converter](https://github.com/EmortalMC/Rayfast/blob/main/src/dev/emortal/r
 
 An example of it's usage:
 ```java
-// Register the Point class to generate a cube
+// Register the Point class to generate a cube with minZ = -5 and maxZ = 5.
 Area3d.CONVERTER.register(Point.class, point ->
     Area3dRectangularPrism.of(
-            point.x, point.y, 5,
-            -point.x, -point.y, -5
+            -point.x, -point.y, -5,
+            point.x, point.y, 5
     )
 );
 
