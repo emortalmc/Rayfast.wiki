@@ -4,7 +4,7 @@ An example of it's usage:
 ```java
 // Register the Point class to generate a cube
 Area3d.CONVERTER.register(Point.class, point ->
-    new Area3dRectangularPrism(
+    Area3dRectangularPrism.of(
             point.x, point.y, 5,
             -point.x, -point.y, -5
     )
