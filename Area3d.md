@@ -6,13 +6,13 @@ Here is an example:
 
 ```java
 // Create a rectangular prism with random coordinates
-Area3d rectangularPrism = new Area3dRectangularPrism(
+Area3d rectangularPrism = Area3dRectangularPrism.of(
         Math.random(), Math.random(), Math.random(), // Min position
         Math.random(), Math.random(), Math.random() // Max position
 );
 
 // Cast a ray though it, and check if it was intersected
-double[] intersection = rectangularPrism.lineIntersection(
+Vector3d intersection = rectangularPrism.lineIntersection(
         Math.random(), Math.random(), Math.random(), // Line point
         Math.random(), Math.random(), Math.random() // Line direction
 );
@@ -22,9 +22,9 @@ System.out.println("Line Intersected: " + (intersection != null));
 
 These systems are particularly useful for entity bounding boxes in 3d games.
 
-Area3ds can change their properties at any time. Therefore they are useful to use in relation to persistent entities within 3d games that have variable area3d properties.
+Area3ds can change their properties at any time. Therefore they are useful to use in relation to persistent entities within 3d games that have variable spatial properties. However by nature, immutable shapes are also supported and work just as well, assuming you compensate for the origin point.
 
-An example of this can be found in our demo package [here](https://github.com/EmortalMC/Rayfast/blob/main/src/test/java/dev/emortal/rayfast/demo/ExampleRaycastEntity.java).
+An example of a mutable entity can be found in our demo package [here](https://github.com/EmortalMC/Rayfast/blob/main/src/test/java/dev/emortal/rayfast/demo/ExampleRaycastEntity.java).
 Using [this](https://github.com/EmortalMC/Rayfast/blob/main/src/test/java/dev/emortal/rayfast/demo/ExampleRaycastEntity.java) example found in the demo package, you can register a conversion between `ExampleRaycastEntity` and `Area3d` like so:
 ```java
 Area3d.CONVERTER.register(ExampleRaycastEntity.class, ExampleRaycastEntity::getBoundingBox);
